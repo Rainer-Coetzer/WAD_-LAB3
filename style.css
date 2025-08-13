@@ -1,0 +1,416 @@
+/* --- Color and Font Variables --- */
+:root {
+    /* Light Theme */
+    --bg-left: #FFFFFF;
+    --bg-right: #FFF5F5;
+    --text-primary: #330000;
+    --text-secondary: #660000;
+    --accent: #CC0000;
+    --particle-color: #330000;
+    --particle-line-color: #660000;
+    --font-sans: 'Inter', sans-serif;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+html.dark {
+    /* Dark Theme */
+    --bg-left: #1A0000;
+    --bg-right: #110000;
+    --text-primary: #FFCCCC;
+    --text-secondary: #FF9999;
+    --accent: #FF4D4D;
+    --particle-color: #FFCCCC;
+    --particle-line-color: #FF9999;
+    --shadow-color: rgba(0, 0, 0, 0.4);
+}
+
+/* --- Base Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-left);
+    color: var(--text-primary);
+    overflow-x: hidden; /* Prevent horizontal scrolling */
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* --- Particles.js Container --- */
+#particles-js {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+/* --- Main Layout --- */
+.main-container {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+.content-left {
+    width: 60%;
+    background-color: var(--bg-left);
+    padding: 3rem 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: background-color 0.4s ease;
+}
+
+.content-right {
+    width: 40%;
+    background-color: var(--bg-right);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: background-color 0.4s ease;
+}
+
+/* --- Header --- */
+header {
+    position: absolute;
+    top: 3rem;
+    left: 5rem;
+    right: 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* FIX: Ensure header is on a higher layer */
+    z-index: 2;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.75rem;
+    color: var(--text-primary);
+}
+
+/* --- Theme Switch Styles --- */
+.theme-switch-wrapper {
+    display: flex;
+    align-items: center;
+}
+.theme-switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+.theme-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc; /* Light mode OFF background */
+  transition: .4s;
+  border-radius: 34px;
+}
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: rgb(255, 255, 255); /* Light mode OFF handle */
+  transition: .4s;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.icon-wrapper {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: -webkit-flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1;
+    color: rgba(204, 0, 0, 0.7); /* Light mode OFF icon (moon) */
+    transition: color .4s ease;
+}
+/* Styles for SVG icons */
+.sun-icon, .moon-icon {
+    width: 16px;
+    height: 16px;
+    transition: opacity .4s ease;
+}
+
+/* Light Mode - SWITCH IS ON */
+input:checked + .slider {
+  background-color: #CC0000; /* Light mode ON background */
+}
+input:checked + .slider:before {
+  transform: translateX(26px);
+}
+input:checked ~ .icon-wrapper {
+    color: rgba(255, 255, 255, 0.8); /* Light mode ON icon (sun) */
+}
+
+/* Dark Mode Styles */
+html.dark .slider {
+    background-color: #330000; /* Dark mode OFF background */
+}
+html.dark .slider:before {
+    background-color: rgb(204, 204, 204); /* Dark mode OFF handle */
+}
+html.dark .icon-wrapper {
+    color: rgba(255, 204, 204, 0.7); /* Dark mode OFF icon (moon) */
+}
+
+/* Dark Mode - SWITCH IS ON */
+html.dark input:checked + .slider {
+    background-color: #FF4D4D; /* Dark mode ON background */
+}
+html.dark input:checked ~ .icon-wrapper {
+    color: rgba(26, 0, 0, 0.8); /* Dark mode ON icon (sun) */
+}
+
+
+input:checked ~ .icon-wrapper .sun-icon {
+    opacity: 1;
+}
+
+input:checked ~ .icon-wrapper .sun-icon {
+    opacity: 0;
+}
+
+/* --- Main Content --- */
+.main-content {
+    max-width: 700px;
+    /* FIX: Create a new stacking context to lift content above particles */
+    position: relative;
+    z-index: 2;
+}
+
+.headline {
+    font-size: 5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+}
+
+.sub-headline {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    max-width: 90%;
+}
+
+
+.cta-container {
+    margin-top: 2.5rem;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: var(--accent);
+    color: var(--bg-left);
+    padding: 0.8rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+
+
+/* --- Info Grid (Motto & Interests) --- */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    margin-top: 6rem;
+}
+
+.info-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.info-description, .interests-list li {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.interests-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.interests-list li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.interests-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+
+/* --- Image Styles --- */
+.image-wrapper {
+    position: relative;
+    width: 75%;
+    max-width: 450px;
+    filter: grayscale(100%);
+    transition: filter 0.4s ease;
+}
+
+.image-wrapper:hover {
+    filter: grayscale(0%);
+}
+
+.profile-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    position: relative;
+    z-index: 2;
+}
+
+.decorative-frame {
+    position: absolute;
+    top: -25px;
+    left: 25px;
+    width: 100%;
+    height: 100%;
+    border: 3px solid var(--accent);
+    border-radius: 8px;
+    z-index: 1;
+    transition: transform 0.4s ease;
+}
+
+.image-wrapper:hover .decorative-frame {
+    transform: translate(-10px, 10px);
+}
+
+
+/* --- Decorative Elements --- */
+.deco-dots {
+    position: absolute;
+    top: 20%;
+    left: 58%;
+    width: 100px;
+    height: 100px;
+    background-image: radial-gradient(var(--accent) 1.5px, transparent 1.5px);
+    background-size: 12px 12px;
+    z-index: 3;
+    opacity: 0.5;
+}
+
+.deco-square-dots {
+    position: absolute;
+    bottom: 15%;
+    right: 5%;
+    width: 24px;
+    height: 120px;
+    background-image: radial-gradient(var(--accent) 2px, transparent 2px);
+    background-size: 12px 12px;
+    z-index: 3;
+    opacity: 0.5;
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1200px) {
+    .content-left { padding: 3rem 4rem; }
+    header { left: 4rem; right: 4rem; }
+    .headline { font-size: 4rem; }
+}
+
+
+@media (max-width: 992px) {
+    .main-container {
+        flex-direction: column;
+    }
+    .content-left, .content-right {
+        width: 100%;
+    }
+    .content-left {
+        padding: 8rem 2rem 4rem 2rem;
+        min-height: 60vh;
+        text-align: center;
+    }
+    .content-right {
+        padding: 4rem 2rem;
+        min-height: 40vh;
+    }
+    header {
+        padding: 0 2rem;
+        left: 0;
+        right: 0;
+    }
+    .main-content {
+        margin: 0 auto;
+    }
+    .sub-headline {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .info-grid {
+        text-align: left;
+        gap: 2rem;
+    }
+    .deco-dots, .deco-square-dots {
+        display: none;
+    }
+}
+
+@media (max-width: 576px) {
+    .content-left {
+        padding: 6rem 1.5rem 3rem 1.5rem;
+    }
+    header {
+        padding: 0 1.5rem;
+    }
+    .headline {
+        font-size: 3rem;
+    }
+    .sub-headline {
+        font-size: 1.1rem;
+    }
+    .info-grid {
+        margin-top: 4rem;
+    }
+    .info-title {
+        font-size: 1rem;
+    }
+    .info-description, .interests-list li {
+        font-size: 0.9rem;
+    }
+}

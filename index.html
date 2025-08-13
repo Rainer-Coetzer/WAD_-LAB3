@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rainer | Aspiring Software Developer</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Link to the external stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body class="dark">
+
+   
+   
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Column (Content) -->
+        <div class="content-left">
+
+            <!-- Particles.js Container -->
+            <div id="particles-js"></div>
+
+            <header>
+                <div class="logo">Rainer</div>
+                <nav>
+                    <!-- Theme Switch -->
+                    <div class="theme-switch-wrapper">
+                        <label class="theme-switch" for="theme-checkbox">
+                            <input type="checkbox" id="theme-checkbox" />
+                            <div class="slider round">
+                                <div class="icon-wrapper">
+                                <!-- Sun Icon -->    
+                                <svg class="sun-icon w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                                <!-- Moon Icon -->
+                                <svg class="moon-icon w-4 h-4 text-$primary-light" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </nav>
+            </header>
+
+            <main class="main-content">
+                <h1 class="headline">
+                    Aspiring Software Developer.
+                </h1>
+                <p class="sub-headline">
+                   Curious and always learning
+                </p>
+
+                <div class="cta-container">
+                    <a href="mailto:223001481@nust.na" class="cta-button">Get In Touch</a>
+                </div>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h3 class="info-title">My Motto</h3>
+                        <p class="info-description">"Don’t knock it if you haven’t tried it, and if you haven’t tried it, you haven’t truly lived."</p>
+                    </div>
+                    <div class="info-item">
+                        <h3 class="info-title">Interests</h3>
+                        <ul class="interests-list">
+                            <li>Photography</li>
+                            <li>Graphic Design</li>
+                            <li>Mountain Biking</li>
+                        </ul>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Right Column (Image) -->
+        <div class="content-right">
+            <div class="image-wrapper">
+                <img src="profile.jpg"
+                     alt="A portrait of Rainer" 
+                     class="profile-image"
+                     onerror="this.onerror=null;this.src='profile-image';"
+                     >
+                <div class="decorative-frame"></div>
+            </div>
+        </div>
+
+        <!-- Decorative Elements -->
+        <div class="deco-dots"></div>
+        <div class="deco-square-dots"></div>
+    </div>
+
+    <!-- particles.js lib - https://github.com/VincentGarreau/particles.js -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <!-- Link to your script file -->
+    <script src="script.js"></script>
+</body>
+</html>
